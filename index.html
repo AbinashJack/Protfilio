@@ -3,568 +3,282 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Abinash Jaccob - AS400 / IBM i L3 Production Support Engineer with 4.4 years of experience in RPG, CL, DB2 for i, incident and problem management">
+    <meta name="description" content="Abinash Jaccob - AS400 / IBM i L3 Production Support Engineer with 4.4 years of experience in RPG, CL, DB2 for i, batch recovery, incident and problem management.">
+    <meta name="theme-color" content="#050a06">
+    <meta property="og:title" content="Abinash Jaccob | AS400 / IBM i L3 Production Support">
+    <meta property="og:description" content="4.4 years keeping business-critical IBM i systems running: incidents, root-cause analysis, RPG, CL and DB2 for i.">
+    <meta property="og:image" content="assets/images/abinash-jaccob.jpg">
     <title>Abinash Jaccob | AS400 / IBM i L3 Production Support</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23050a06'/%3E%3Ctext x='5' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%233cff7a'%3E%3E_%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Animated Background -->
-    <div class="bg-animation">
-        <div class="cube"></div>
-        <div class="cube"></div>
-        <div class="cube"></div>
-        <div class="cube"></div>
-        <div class="cube"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- IPL boot screen -->
+    <div class="boot" id="boot" aria-hidden="true">
+        <pre class="boot-log" id="bootLog"></pre>
+        <p class="boot-skip">Press any key to continue</p>
     </div>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <span class="logo-bracket">&lt;</span>
-                <span class="logo-text">Abinash Jaccob</span>
-                <span class="logo-bracket">/&gt;</span>
-            </div>
-            <button class="menu-toggle" aria-label="Toggle Menu">
-                <span></span>
-                <span></span>
-                <span></span>
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <!-- Top bar -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <a href="#home" class="sysname" aria-label="Abinash Jaccob, home">
+                <span class="sysname-prompt">&gt;</span><span class="sysname-text">ABINASH.JACCOB</span><span class="blink">_</span>
+            </a>
+            <nav aria-label="Main">
+                <ul class="fkeys" id="fkeys">
+                    <li><a href="#home" class="fkey active"><b>F1</b>=Home</a></li>
+                    <li><a href="#about" class="fkey"><b>F2</b>=Profile</a></li>
+                    <li><a href="#skills" class="fkey"><b>F3</b>=Skills</a></li>
+                    <li><a href="#work" class="fkey"><b>F4</b>=Work</a></li>
+                    <li><a href="#contact" class="fkey"><b>F5</b>=Contact</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="fkeys">
+                <span></span><span></span><span></span>
             </button>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="glitch" data-text="Hello, I'm Abinash">Hello, I'm Abinash</h1>
-                <div class="typing-container">
-                    <h2>I specialize in <span class="typing-text"></span><span class="cursor">|</span></h2>
+    <main id="main">
+        <!-- Hero: sign-on display -->
+        <section id="home" class="hero">
+            <div class="terminal reveal">
+                <div class="terminal-bar">
+                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                    <span class="terminal-title">Session A - [24 x 80] - QPADEV0001</span>
                 </div>
-                <p class="hero-description">AS400 / IBM i production support engineer with 4.4 years of L3 experience. I keep business-critical IBM i systems running: resolving incidents, finding root causes, and fixing the RPG, CL and DB2 code behind them.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View Highlights</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                <div class="screen">
+                    <div class="screen-head">
+                        <span class="c-blue">MAIN</span>
+                        <span class="screen-title c-white">Sign On</span>
+                        <span class="c-blue" id="sysDate">--/--/--</span>
+                    </div>
+                    <dl class="signon-meta">
+                        <div><dt>System</dt><dd>ABINASHJ</dd></div>
+                        <div><dt>Subsystem</dt><dd>QINTER</dd></div>
+                        <div><dt>Display</dt><dd>QPADEV0001</dd></div>
+                    </dl>
+
+                    <dl class="fields">
+                        <div class="field"><dt>User</dt><dd>ABINASH JACCOB</dd></div>
+                        <div class="field"><dt>Role</dt><dd>L3 PRODUCTION SUPPORT</dd></div>
+                        <div class="field"><dt>Platform</dt><dd>AS400 / IBM i</dd></div>
+                        <div class="field"><dt>Experience</dt><dd>4.4 YEARS</dd></div>
+                        <div class="field"><dt>Location</dt><dd>CHENNAI, INDIA</dd></div>
+                    </dl>
+
+                    <h1 class="hero-title">
+                        <span class="c-white">I keep business-critical</span>
+                        <span class="glow">IBM i systems running.</span>
+                    </h1>
+                    <p class="hero-sub">
+                        AS400 / IBM i production support engineer at L3. When a batch job abends or a program fails in production,
+                        I find the root cause in the job logs, the code and the data, and I fix it for good.
+                    </p>
+                    <p class="typing-line" aria-live="off">
+                        <span class="c-turq">Currently running:</span>
+                        <span class="typing-text" id="typing"></span><span class="cursor">&#9608;</span>
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#work" class="btn btn-primary">Enter = View my work</a>
+                        <a href="#contact" class="btn btn-ghost">F5 = Contact me</a>
+                    </div>
+
+                    <form class="cmdline" id="cmdForm" autocomplete="off">
+                        <label for="cmd" class="cmd-label">Selection or command</label>
+                        <div class="cmd-row">
+                            <span class="cmd-prompt">===&gt;</span>
+                            <input id="cmd" name="cmd" type="text" spellcheck="false" maxlength="40" placeholder="type HELP and press Enter">
+                        </div>
+                        <p class="cmd-out" id="cmdOut" role="status"></p>
+                    </form>
+                </div>
+                <div class="oia" aria-hidden="true">
+                    <span>MA</span><span class="c-turq">MW</span><span>IBM i</span><span class="oia-spacer"></span><span id="oiaClock">00:00:00</span><span>01/011</span>
                 </div>
             </div>
-            <div class="hero-image">
-                <div class="floating-card">
-                    <div class="card-content">
-                        <div class="code-snippet">
-                            <span class="code-line"><span class="keyword">dcl-ds</span> engineer qualified;</span>
-                            <span class="code-line">  platform <span class="string">'AS400 / IBM i'</span>;</span>
-                            <span class="code-line">  role <span class="string">'L3 Prod Support'</span>;</span>
-                            <span class="code-line">  experience <span class="string">'4.4 years'</span>;</span>
-                            <span class="code-line"><span class="keyword">end-ds</span>;</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="mouse"></div>
-            <p>Scroll Down</p>
-        </div>
-    </section>
+        </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">About Me</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="about-content">
-                <div class="about-image">
-                    <div class="image-frame">
-                        <div class="profile-placeholder">
-                            <img src="assets/images/abinash-jaccob.png" alt="Abinash Jaccob" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
-                        </div>
-                    </div>
-                    <div class="experience-badge">
-                        <span class="badge-number">4.4</span>
-                        <span class="badge-text">Years in L3 Support</span>
-                    </div>
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="cmd-echo">&gt; DSPUSRPRF USRPRF(ABINASH)</p>
+                    <h2>Display User Profile</h2>
                 </div>
-                <div class="about-text">
-                    <h3>Keeping Critical IBM i Systems Running</h3>
-                    <p>I'm an AS400 / IBM i production support engineer with 4.4 years of experience at L3, the last line of support before a problem reaches the vendor. When a batch job abends, a program crashes in production or data goes wrong, I'm the one who digs into the job logs, the code and the database to find out why and fix it.</p>
-                    <p>My day-to-day covers incident and problem management, monitoring nightly batch cycles, debugging and fixing RPG/RPGLE and CL programs, analysing data with SQL on DB2 for i, and working with L1/L2 teams and business users to restore service quickly. I care about permanent fixes, not just restarts, and I document what I learn so the same issue doesn't come back.</p>
-                    <p><strong>[Add: domain/industry you support, e.g. banking, retail, logistics]</strong></p>
-                    <div class="about-highlights">
-                        <div class="highlight-item">
-                            <div class="highlight-icon">🚨</div>
-                            <div class="highlight-text">
-                                <h4>Incident Resolution</h4>
-                                <p>Calm, fast triage of production issues under SLA</p>
-                            </div>
+                <div class="about-grid">
+                    <figure class="photo reveal">
+                        <div class="photo-frame">
+                            <img src="assets/images/abinash-jaccob.jpg" alt="Abinash Jaccob" width="640" height="640" loading="lazy">
                         </div>
-                        <div class="highlight-item">
-                            <div class="highlight-icon">🔍</div>
-                            <div class="highlight-text">
-                                <h4>Root-Cause Analysis</h4>
-                                <p>Permanent fixes instead of repeat restarts</p>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <div class="highlight-icon">⏱️</div>
-                            <div class="highlight-text">
-                                <h4>Batch Reliability</h4>
-                                <p>Keeping nightly and EOD cycles on schedule</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Technical Expertise</h2>
-                <div class="title-underline"></div>
-                <p class="section-subtitle">IBM i development and production support skills built over 4.4 years of L3 work</p>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <div class="category-header">
-                        <div class="category-icon">🖥️</div>
-                        <h3>IBM i Development</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">RPG / RPGLE (fixed &amp; free format)</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">CL Programming</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">COBOL/400</span>
-                                <span class="skill-percent">70%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="70"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">DDS (PF, LF, display &amp; printer files)</span>
-                                <span class="skill-percent">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="category-header">
-                        <div class="category-icon">🗄️</div>
-                        <h3>DB2 for i &amp; Data</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">DB2 for i / DB2/400</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">SQL / embedded SQL (SQLRPGLE)</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Query/400 &amp; data analysis</span>
-                                <span class="skill-percent">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Data fixes &amp; reconciliation</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="category-header">
-                        <div class="category-icon">🛠️</div>
-                        <h3>Production Support</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Incident management (L3)</span>
-                                <span class="skill-percent">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Problem management &amp; RCA</span>
-                                <span class="skill-percent">88%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="88"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Batch job monitoring &amp; recovery</span>
-                                <span class="skill-percent">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Change &amp; release support</span>
-                                <span class="skill-percent">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="category-header">
-                        <div class="category-icon">⚙️</div>
-                        <h3>IBM i Operations &amp; Tools</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Job logs, QSYSOPR &amp; message queues</span>
-                                <span class="skill-percent">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">STRDBG / program debugging</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Job schedulers &amp; subsystems</span>
-                                <span class="skill-percent">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Spool files &amp; output queues</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
+                        <figcaption>
+                            <span class="badge-num">4.4</span>
+                            <span class="badge-txt">years in L3<br>production support</span>
+                        </figcaption>
+                    </figure>
+                    <div class="about-text reveal">
+                        <h3>The last line of support before the vendor.</h3>
+                        <p>I'm an AS400 / IBM i production support engineer with 4.4 years of experience at L3. When an issue is too deep for L1 and L2, it comes to me: a batch job that abended in the night cycle, a program that crashes in production, or data that has gone out of balance.</p>
+                        <p>My day-to-day covers incident and problem management, monitoring the nightly and end-of-day batch cycles, debugging and fixing RPG/RPGLE and CL programs, and analysing data with SQL on DB2 for i. I work with L1/L2 teams and business users to restore service quickly, and I care about permanent fixes, not just restarts.</p>
+                        <dl class="profile-attrs">
+                            <div><dt>Special authority</dt><dd>*INCIDENT *RCA *BATCH</dd></div>
+                            <div><dt>Initial program</dt><dd>ROOT_CAUSE_FIRST</dd></div>
+                            <div><dt>Status</dt><dd class="c-green">*ENABLED</dd></div>
+                        </dl>
+                        <div class="stats">
+                            <div class="stat"><span class="stat-big">L3</span><span class="stat-small">Escalation level</span></div>
+                            <div class="stat"><span class="stat-big">IBM i</span><span class="stat-small">Core platform</span></div>
+                            <div class="stat"><span class="stat-big">RCA</span><span class="stat-small">Fix it for good</span></div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Support Highlights</h2>
-                <div class="title-underline"></div>
-                <p class="section-subtitle">The kind of production work I handle as an L3 engineer</p>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <a href="#contact" class="project-link">Ask Me About This</a>
+        <!-- Skills -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="cmd-echo">&gt; WRKSKL SKILL(*ALL)</p>
+                    <h2>Work with Skills</h2>
+                </div>
+
+                <div class="panel reveal">
+                    <p class="panel-hint">Type options, press Enter. &nbsp;<span class="c-white">5</span>=Display &nbsp;<span class="c-white">8</span>=Work with</p>
+                    <div class="skill-table" role="table" aria-label="Skills">
+                        <div class="skill-row skill-row-head" role="row">
+                            <span role="columnheader">Opt</span>
+                            <span role="columnheader">Skill</span>
+                            <span role="columnheader">Type</span>
+                            <span role="columnheader">Level</span>
+                            <span role="columnheader">Status</span>
                         </div>
-                        <div class="placeholder-img project-1">
-                            <span>Batch Failure Recovery</span>
-                        </div>
+                        <!-- rows rendered from data below for consistency -->
                     </div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag">Batch</span>
-                            <span class="tag">CL</span>
-                            <span class="tag">Job Scheduler</span>
-                        </div>
-                        <h3>Nightly Batch Cycle Recovery</h3>
+                </div>
+
+                <div class="cmd-cloud reveal">
+                    <h3 class="sub-head">Commands I run every day</h3>
+                    <ul class="cmd-chips" id="cmdChips"></ul>
+                    <p class="chip-desc" id="chipDesc" aria-live="polite">Hover or tap a command to see what I use it for.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work -->
+        <section id="work" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="cmd-echo">&gt; DSPJOBLOG JOB(L3SUPPORT)</p>
+                    <h2>Production Support Work</h2>
+                </div>
+
+                <ol class="flow reveal" aria-label="How I handle an incident">
+                    <li><span class="flow-id">01</span><b>Detect</b><small>Alert, ticket or QSYSOPR message</small></li>
+                    <li><span class="flow-id">02</span><b>Triage</b><small>Impact, priority, job log</small></li>
+                    <li><span class="flow-id">03</span><b>Restore</b><small>Fix data, restart the cycle</small></li>
+                    <li><span class="flow-id">04</span><b>Root cause</b><small>Debug the code and data</small></li>
+                    <li><span class="flow-id">05</span><b>Prevent</b><small>Permanent fix and runbook</small></li>
+                </ol>
+
+                <div class="jobs">
+                    <article class="job reveal">
+                        <header class="job-head"><span class="msgid" title="Job ended abnormally">CPF1240</span><span class="job-status ok">*RECOVERED</span></header>
+                        <h3>Nightly batch cycle recovery</h3>
                         <p>Investigate and recover failed overnight and end-of-day batch jobs: read the job log, fix the data or program issue, and restart from the right step so downstream jobs and business deadlines are not missed.</p>
-                        <div class="project-footer">
-                            <span class="project-demo">[Add: scale or result, e.g. number of jobs in the cycle you support]</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <a href="#contact" class="project-link">Ask Me About This</a>
-                        </div>
-                        <div class="placeholder-img project-2">
-                            <span>Root-Cause Analysis</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag">RPGLE</span>
-                            <span class="tag">STRDBG</span>
-                            <span class="tag">Problem Mgmt</span>
-                        </div>
-                        <h3>Recurring Incident Root-Cause Fixes</h3>
-                        <p>Trace repeat production incidents back to the underlying cause in RPG/RPGLE or CL code and deliver a permanent fix through change management, instead of repeated manual workarounds.</p>
-                        <div class="project-footer">
-                            <span class="project-demo">[Add: a real example, e.g. a recurring abend you eliminated]</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <a href="#contact" class="project-link">Ask Me About This</a>
-                        </div>
-                        <div class="placeholder-img project-3">
-                            <span>Production Data Fixes</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag">DB2 for i</span>
-                            <span class="tag">SQL</span>
-                            <span class="tag">Data Integrity</span>
-                        </div>
-                        <h3>Data Correction &amp; Reconciliation</h3>
-                        <p>Analyse incorrect or out-of-balance data with SQL on DB2 for i, prepare controlled and approved data fixes, and verify results with business users so downstream reports and interfaces stay correct.</p>
-                        <div class="project-footer">
-                            <span class="project-demo">[Add: domain, e.g. orders, payments, inventory]</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <a href="#contact" class="project-link">Ask Me About This</a>
-                        </div>
-                        <div class="placeholder-img project-4">
-                            <span>Program Fixes</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag">RPG</span>
-                            <span class="tag">CL</span>
-                            <span class="tag">COBOL/400</span>
-                        </div>
-                        <h3>Production Bug Fixes &amp; Enhancements</h3>
+                        <ul class="tags"><li>Batch</li><li>CL</li><li>Job scheduler</li></ul>
+                    </article>
+                    <article class="job reveal">
+                        <header class="job-head"><span class="msgid" title="Array index out of range">RNQ0121</span><span class="job-status ok">*RESOLVED</span></header>
+                        <h3>Recurring incident root-cause fixes</h3>
+                        <p>Trace repeat production incidents back to the underlying cause in RPG/RPGLE or CL code, and deliver a permanent fix through change management instead of repeated manual workarounds.</p>
+                        <ul class="tags"><li>RPGLE</li><li>STRDBG</li><li>Problem mgmt</li></ul>
+                    </article>
+                    <article class="job reveal">
+                        <header class="job-head"><span class="msgid" title="Duplicate key value">SQL0803</span><span class="job-status ok">*BALANCED</span></header>
+                        <h3>Data correction and reconciliation</h3>
+                        <p>Analyse incorrect or out-of-balance data with SQL on DB2 for i, prepare controlled and approved data fixes, and verify the results with business users so reports and interfaces stay correct.</p>
+                        <ul class="tags"><li>DB2 for i</li><li>SQL</li><li>Data integrity</li></ul>
+                    </article>
+                    <article class="job reveal">
+                        <header class="job-head"><span class="msgid" title="Attempt made to divide by zero">MCH1211</span><span class="job-status ok">*FIXED</span></header>
+                        <h3>Production bug fixes and enhancements</h3>
                         <p>Debug and fix defects in existing RPG, CL and COBOL programs, test them, and promote the changes to production safely, including small enhancements requested by the business.</p>
-                        <div class="project-footer">
-                            <span class="project-demo">[Add: change-management tool or process you use]</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <a href="#contact" class="project-link">Ask Me About This</a>
-                        </div>
-                        <div class="placeholder-img project-5">
-                            <span>Monitoring &amp; Alerts</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag">QSYSOPR</span>
-                            <span class="tag">Message Queues</span>
-                            <span class="tag">Subsystems</span>
-                        </div>
-                        <h3>System &amp; Job Monitoring</h3>
-                        <p>Monitor active jobs, subsystems, message queues and QSYSOPR for hung jobs, lock waits and error messages, and respond before they turn into user-facing outages.</p>
-                        <div class="project-footer">
-                            <span class="project-demo">[Add: monitoring tools you use, if any]</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <a href="#contact" class="project-link">Ask Me About This</a>
-                        </div>
-                        <div class="placeholder-img project-6">
-                            <span>Knowledge &amp; Handover</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag">Runbooks</span>
-                            <span class="tag">SOPs</span>
-                            <span class="tag">Team Support</span>
-                        </div>
-                        <h3>Runbooks &amp; L1/L2 Enablement</h3>
-                        <p>Write runbooks and known-error documentation from resolved incidents, and guide L1/L2 teams so common issues are handled faster without escalating to L3.</p>
-                        <div class="project-footer">
-                            <span class="project-demo">[Add: e.g. number of SOPs written or team size supported]</span>
-                        </div>
-                    </div>
+                        <ul class="tags"><li>RPG</li><li>CL</li><li>COBOL/400</li></ul>
+                    </article>
+                    <article class="job reveal">
+                        <header class="job-head"><span class="msgid" title="Record in use by another job">CPF5027</span><span class="job-status ok">*MONITORED</span></header>
+                        <h3>System and job monitoring</h3>
+                        <p>Watch active jobs, subsystems, message queues and QSYSOPR for hung jobs, record locks and error messages, and respond before they turn into user-facing outages.</p>
+                        <ul class="tags"><li>WRKACTJOB</li><li>QSYSOPR</li><li>Subsystems</li></ul>
+                    </article>
+                    <article class="job reveal">
+                        <header class="job-head"><span class="msgid" title="Knowledge base">RUNBOOK</span><span class="job-status ok">*DOCUMENTED</span></header>
+                        <h3>Runbooks and L1/L2 enablement</h3>
+                        <p>Turn resolved incidents into runbooks and known-error notes, and guide L1/L2 teams so common issues are handled quickly without escalating to L3.</p>
+                        <ul class="tags"><li>Runbooks</li><li>SOPs</li><li>Knowledge sharing</li></ul>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Get In Touch</h2>
-                <div class="title-underline"></div>
-                <p class="section-subtitle">Open to AS400 / IBM i support and development roles</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Let's Work Together</h3>
-                    <p>I'm open to new opportunities in AS400 / IBM i production support, L3 support and IBM i development. If your team needs someone who can keep IBM i systems stable and fix problems at the root, I'd be glad to talk.</p>
-                    <div class="contact-methods">
-                        <div class="contact-method">
-                            <div class="method-icon">📧</div>
-                            <div class="method-details">
-                                <h4>Email</h4>
-                                <a href="mailto:abinash.jack2000@gmail.com">abinash.jack2000@gmail.com</a>
-                            </div>
-                        </div>
-                        <div class="contact-method">
-                            <div class="method-icon">📱</div>
-                            <div class="method-details">
-                                <h4>Phone</h4>
-                                <a href="tel:+917904669094">+91 7904669094</a>
-                            </div>
-                        </div>
-                        <div class="contact-method">
-                            <div class="method-icon">📍</div>
-                            <div class="method-details">
-                                <h4>Location</h4>
-                                <p>Chennai, India</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://github.com/AbinashJack" class="social-link" aria-label="GitHub">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                            </svg>
-                        </a>
-                        <a href="https://www.linkedin.com/in/abinash-jaccob/" class="social-link" aria-label="LinkedIn">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                            </svg>
-                        </a>
-                        <!-- <a href="#" class="social-link" aria-label="Twitter">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
-                            </svg>
-                        </a> -->
-                    </div>
+        <!-- Contact -->
+        <section id="contact" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="cmd-echo">&gt; SNDMSG TOUSR(ABINASH)</p>
+                    <h2>Send Message</h2>
                 </div>
-                <div class="contact-form-container">
-                    <form class="contact-form" id="contactForm">
-                        <div class="form-group">
-                            <input type="text" id="name" name="name" required>
-                            <label for="name">Your Name</label>
+                <div class="contact-grid">
+                    <div class="contact-info reveal">
+                        <h3>Open to AS400 / IBM i roles.</h3>
+                        <p>I'm open to opportunities in AS400 / IBM i production support, L3 support and IBM i development. If your team needs someone who can keep IBM i systems stable and fix problems at the root, I'd be glad to talk.</p>
+                        <dl class="contact-list">
+                            <div><dt>Email</dt><dd><a href="mailto:abinash.jack2000@gmail.com">abinash.jack2000@gmail.com</a></dd></div>
+                            <div><dt>Phone</dt><dd><a href="tel:+917904669094">+91 79046 69094</a></dd></div>
+                            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/abinash-jaccob/" target="_blank" rel="noopener">in/abinash-jaccob</a></dd></div>
+                            <div><dt>Location</dt><dd>Chennai, India</dd></div>
+                        </dl>
+                    </div>
+                    <form class="msg-form panel reveal" id="contactForm" novalidate>
+                        <p class="panel-hint">Type choices, press Enter.</p>
+                        <div class="ff">
+                            <label for="name">Your name</label>
+                            <input id="name" name="name" type="text" required autocomplete="name">
                         </div>
-                        <div class="form-group">
-                            <input type="email" id="email" name="email" required>
-                            <label for="email">Your Email</label>
+                        <div class="ff">
+                            <label for="email">Your email</label>
+                            <input id="email" name="email" type="email" required autocomplete="email">
                         </div>
-                        <div class="form-group">
-                            <input type="text" id="subject" name="subject" required>
+                        <div class="ff">
                             <label for="subject">Subject</label>
+                            <input id="subject" name="subject" type="text" required>
                         </div>
-                        <div class="form-group">
+                        <div class="ff ff-area">
+                            <label for="message">Message text</label>
                             <textarea id="message" name="message" rows="5" required></textarea>
-                            <label for="message">Your Message</label>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-submit">
-                            <span>Send Message</span>
-                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
+                        <p class="form-msg" id="formMsg" role="status"></p>
+                        <button type="submit" class="btn btn-primary btn-block">Enter = Send message</button>
                     </form>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-text">
-                    <p>&copy; 2026 Abinash Jaccob. AS400 / IBM i Production Support.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="#home">Back to Top ↑</a>
-                </div>
-            </div>
+        <div class="container footer-inner">
+            <a href="#home" class="fkey"><b>F3</b>=Exit to top</a>
+            <span>&copy; <span id="year">2026</span> Abinash Jaccob &middot; AS400 / IBM i L3 Production Support</span>
         </div>
     </footer>
 
