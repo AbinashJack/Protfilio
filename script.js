@@ -57,7 +57,7 @@ window.addEventListener('scroll', () => {
 
 // ===== Typing Effect =====
 const typingText = document.querySelector('.typing-text');
-const words = ['AS400 Development', 'Web Designing', 'UI/UX Design', 'Frontend Development', 'Backend Integration', 'COBOL Programming'];
+const words = ['AS400 / IBM i Support', 'L3 Production Support', 'RPG / RPGLE & CL', 'DB2 for i & SQL', 'Root-Cause Analysis', 'Batch Job Recovery'];
 let wordIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
